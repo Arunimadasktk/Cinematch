@@ -1,0 +1,72 @@
+# Secrets
+.env
+*.env
+!*.env.example
+
+# Model artifacts (downloaded from Hugging Face at deployment)
+models/
+*.pkl
+*.npy
+*.npz
+
+# Datasets (kept on Hugging Face, not GitHub)
+dataset/
+*.csv
+*.csv.crdownload
+*.xlsx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Inspection / temp scripts
+notebook_code.txt
+*inspect*.py
+*verify*.py
+rebuild_dataset.py
+make_fallback.py
+*_out.txt
+*_log.txt
+depcheck*.txt
+pipst*.txt
+hello.txt
+pstat.txt
+
+# Session temp / test scripts
+test_live.py
+test_local.py
+test_tmdb_token.py
+net_test.py
+net_out.txt
+hf_check.py
+hf_check_out.txt
+hf_resume.py
+hf_whoami.py
+whoami_out.txt
+sk.txt
+skv.txt
+mg.txt
+dns.txt
+gitinstall.txt
+gitp.txt
+gitpath.txt
+git_tail.txt
+gv3.txt
+home.html
+home.txt
+checks.txt
+check_site.py
+test_live_out.txt
+test_local_out.txt
+inspect_report.txt
+vout2.txt
+mingit.zip
+mingit/
+rebuild_log.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

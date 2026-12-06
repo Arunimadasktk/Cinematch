@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Discover Your Next Favourite Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">
+        <span class="logo-mark">C</span>
+        <span class="logo-text">Cine<span class="accent">Match</span></span>
+      </a>
+      <nav class="nav-links">
+        <span class="nav-tag">Powered by your Hybrid ML Model</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO / SEARCH ============ -->
+    <section class="hero" id="hero">
+      <h1 class="hero-title">Discover Your Next<br />Favourite Movie</h1>
+      <p class="hero-subtitle">
+        Search any movie on TMDB, and CineMatch will use your hybrid
+        recommendation model to find seven perfect matches.
+      </p>
+
+      <div class="search-wrap" id="search-wrap">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Try “Avengers”, “Inception”, “Home Alone”…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="spinner" id="search-spinner" hidden></div>
+        </div>
+
+        <div class="suggestions" id="suggestions" hidden>
+          <div class="suggestion-status" id="suggestion-status" hidden></div>
+        </div>
+      </div>
+
+      <div class="hero-note" id="hero-note">
+        <span class="dot"></span>
+        Over 19,000 movies in the local model — plus live TMDB candidates,
+        scored with the same 60/20/20 hybrid formula.
+      </div>
+    </section>
+
+    <!-- ============ SELECTED MOVIE ============ -->
+    <section class="movie-section container" id="movie-section" hidden>
+      <h2 class="section-title">Selected Movie</h2>
+      <div class="movie-card" id="movie-card">
+        <div class="movie-poster-col">
+          <img id="movie-poster" alt="Movie poster" />
+        </div>
+        <div class="movie-info-col">
+          <h3 class="movie-title" id="movie-title"></h3>
+          <div class="movie-meta-row" id="movie-meta"></div>
+          <p class="movie-overview" id="movie-overview"></p>
+          <div class="movie-details-grid">
+            <div class="detail-block">
+              <span class="detail-label">Director</span>
+              <span class="detail-value" id="movie-director"></span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Cast</span>
+              <span class="detail-value" id="movie-cast"></span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Release Date</span>
+              <span class="detail-value" id="movie-release"></span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Rating</span>
+              <span class="detail-value" id="movie-rating"></span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Genres</span>
+              <span class="detail-value" id="movie-genres"></span>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Original Language</span>
+              <span class="detail-value" id="movie-language"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECOMMENDATIONS ============ -->
+    <section class="recommendations-section container" id="recommendations-section" hidden>
+      <h2 class="section-title">Recommended Movies</h2>
+      <div class="recs-loading" id="recs-loading" hidden>
+        <div class="spinner"></div>
+        <p>Scoring local + TMDB candidates with the hybrid model…</p>
+      </div>
+      <div class="recs-grid" id="recs-grid"></div>
+      <p class="recs-empty" id="recs-empty" hidden>
+        No recommendations could be generated for this movie.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>CineMatch · Hybrid Recommendation System (0.60 semantic · 0.20 TF-IDF · 0.20 genres)</p>
+    <p class="footer-sub">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

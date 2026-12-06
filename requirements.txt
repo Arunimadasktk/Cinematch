@@ -1,0 +1,15 @@
+flask==3.1.*
+python-dotenv==1.*
+requests==2.*
+pandas==2.*
+numpy==1.26.*; python_version < "3.11"
+numpy==2.*; python_version >= "3.11"
+scikit-learn==1.6.1
+scipy==1.16.*
+joblib==1.*
+sentence-transformers>=3.*
+contractions==0.1.73
+nltk==3.9.*
+openpyxl==3.1.*
+huggingface_hub>=0.30.*
+pyngrok==7.*
