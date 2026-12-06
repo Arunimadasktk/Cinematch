@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: cinematch
+    runtime: python
+    region: oregon
+    plan: free             # $0/month — 512 MB RAM
+
+    buildCommand: pip install -r requirements.txt
+
+    # Download model artifacts from Hugging Face, then start Gunicorn.
+    # --workers 1  : one process keeps the loaded model in memory once
+    # --timeout 120: allow up to 2 minutes for cold-start model loading
+    startCommand: python download_models.py && gunicorn backend.app:app --workers 1 --timeout 120 --bind 0.0.0.0:$PORT
+
+    envVars:
+      # Set these in the Render dashboard — never hardcode values here
+      - key: TMDB_ACCESS_TOKEN
+        sync: false          # Render will prompt you to set the value
+      - key: HF_TOKEN
+        sync: false          # Render will prompt you to set the value
+      - key: PYTHON_VERSION
+        value: "3.11"

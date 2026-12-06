@@ -13,3 +13,4 @@ nltk==3.9.*
 openpyxl==3.1.*
 huggingface_hub>=0.30.*
 pyngrok==7.*
+gunicorn==21.*
